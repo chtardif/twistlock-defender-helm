@@ -3,6 +3,12 @@ kind: DaemonSet
 metadata:
   name: twistlock-defender-ds
   namespace: {{ .Release.Namespace }}
+  annotations:
+{{- if .Values.daemonset.annotations }}
+  {{- range $key, $val := .Values.daemonset.annotations }}
+    {{ $ key }}: {{ $val | quote }}
+  {{- end }}
+{{- end }}
 spec:
   selector:
     matchLabels:
